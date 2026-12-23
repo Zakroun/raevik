@@ -1,0 +1,86 @@
+/* The still composition is the default, including in browsers without view timelines. */
+@keyframes aperture {
+  0% {clip-path:polygon(0 50%,100% 47%,100% 51%,0 54%);opacity:.5}
+  36% {clip-path:polygon(0 41%,100% 31%,100% 58%,0 66%)}
+  100% {clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+}
+@keyframes push {
+  from {transform:scale(1.13) translateY(-1%);filter:brightness(.54)}
+  42% {filter:brightness(1)}
+  to {transform:scale(1)}
+}
+@keyframes ignition {0%{opacity:0} 30%{opacity:1} 55%{opacity:.55} to{opacity:.85}}
+@keyframes sweep {from{transform:translateX(-100%)} to{transform:translateX(100%)}}
+@keyframes letter {
+  from {opacity:0;transform:translate(-.45em,.09em) skew(-20deg);clip-path:inset(0 100% 0 0)}
+  to {clip-path:inset(0 -20% 0 -20%)}
+}
+@keyframes open-spacing {from{letter-spacing:.1em;opacity:0}}
+@keyframes enter {from{opacity:0;translate:0 -12px}}
+@keyframes line {from{stroke-dashoffset:400;opacity:0}to{stroke-dashoffset:0}}
+@keyframes draw {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes axis {from{transform:scaleX(0)}}
+@keyframes retreat {to{translate:0 15svh;opacity:.12;scale:.92}}
+@keyframes overtake {from{transform:translateX(var(--from));opacity:.76}to{transform:translateX(0)}}
+@keyframes iris {
+  from {clip-path:polygon(25% 46%,91% 36%,78% 59%,12% 69%)}
+  60% {clip-path:polygon(9% 18%,100% 10%,92% 89%,0 93%)}
+  to {clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+}
+@keyframes drift {
+  from {transform:scale(1.33) translate(4%,-4%);filter:brightness(.55)}
+  52% {transform:scale(1);filter:brightness(1)}
+  to {transform:scale(1.14) translate(-2%,5%)}
+}
+@keyframes stamp {
+  from {clip-path:polygon(-30% 0,-8% 0,-30% 100%,-30% 100%);transform:scale(1.14)}
+  to {clip-path:polygon(0 0,125% 0,100% 100%,0 100%)}
+}
+@keyframes settle {from{transform:scaleX(.76);opacity:.74}}
+@media(prefers-reduced-motion:no-preference){
+  html,.strip{scroll-behavior:smooth}
+  picture{animation:aperture 1.45s var(--ease) both}
+  picture img{animation:push 3.6s var(--ease) both}
+  picture::before{animation:ignition 1.75s both}
+  picture::after{animation:sweep 1.85s .15s var(--ease) both}
+  .traces path{stroke-dasharray:400;animation:line 1.6s .16s var(--ease) both}
+  .mark,header summary,.intro .kicker,.notes,.edges{animation:enter .85s .25s var(--ease) both}
+  header>nav a{animation:enter .82s .68s var(--ease) both}
+  header>nav a:is(:nth-child(3),:nth-child(4)){animation-delay:.44s}
+  header>nav a:is(:nth-child(2),:nth-child(5)){animation-delay:.56s}
+  h1 span{animation:letter .92s .32s var(--ease) both}
+  h1 span:nth-child(2){animation-delay:.43s}
+  h1 span:nth-child(3){animation-delay:.54s}
+  .intro .tag{animation:open-spacing 1.2s .55s var(--ease) both}
+  .cta{animation:enter .68s .72s var(--ease) both}
+  .cta:is(:hover,:focus-visible)::before{animation:sweep .75s var(--ease)}
+  .cta:focus-visible,header a:focus-visible{animation:none}
+  .leader path{animation:var(--trace,none) .65s var(--ease) both}
+  .part :checked~p{animation:enter .38s var(--ease)}
+  .study label::after{transition:border-color .45s,scale .45s var(--ease);scale:var(--intensity,.72)}
+  .strip:has(.current) figure:not(.current) img{transform:scale(1.09);opacity:.58}
+  .frame{background:black}
+  .frame img{transition:transform 1.55s var(--ease),opacity .75s}
+  .current figcaption{animation:enter .6s var(--ease)}
+  /* Separate timeline declarations survive production CSS shorthand optimization. */
+  @supports (animation-timeline:view()){
+    .hero{view-timeline:--hero}
+    .stage picture{animation:aperture 1.45s var(--ease) both,retreat linear both;animation-timeline:auto,--hero;animation-range:normal,exit}
+    .vision{view-timeline:--vision}
+    .vision strong{--from:-18vw;animation:overtake linear both;animation-timeline:--vision !important;animation-range:entry 5% cover 47%}
+    .vision strong:last-child{--from:20vw;animation-range:entry 18% cover 52%}
+    .design{view-timeline:--car}
+    .wide{animation:iris linear both;animation-timeline:--car !important;animation-range:entry 0% cover 47%}
+    .wide img{animation:drift linear both;animation-timeline:--car !important}
+    .wide::after{animation:sweep linear both;animation-timeline:--car !important;animation-range:cover 16% cover 65%}
+    .design h2{--from:-12vw;animation:overtake linear both;animation-timeline:view() !important;animation-range:entry 0% entry 100%}
+    .design .wrap::after{animation:axis linear both;animation-timeline:--car !important;animation-range:cover 35% cover 60%}
+    .signature{view-timeline:--closing}
+    .metal{animation:stamp linear both;animation-timeline:--closing !important;animation-range:entry 5% entry 52%}
+    .metal::after{animation:sweep linear both;animation-timeline:--closing !important;animation-range:entry 29% entry 93%}
+    .signature h2{animation:settle linear both;animation-timeline:--closing !important;animation-range:entry 33% entry 88%}
+    .signature .tag{animation:open-spacing linear both;animation-timeline:--closing !important;animation-range:entry 52% entry 96%}
+    footer{animation:enter linear both;animation-timeline:view() !important;animation-range:entry 0% entry 75%}
+  }
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}

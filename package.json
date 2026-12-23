@@ -1,0 +1,21 @@
+{
+  "name": "raevik",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/barlow": "^5.3.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "astro": "^7.5.3",
+    "typescript": "^5.9.3"
+  }
+}
