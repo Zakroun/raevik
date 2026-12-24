@@ -15,11 +15,9 @@
   from {opacity:0;transform:translate(-.45em,.09em) skew(-20deg);clip-path:inset(0 100% 0 0)}
   to {clip-path:inset(0 -20% 0 -20%)}
 }
-@keyframes open-spacing {from{letter-spacing:.1em;opacity:0}}
+@keyframes open-spacing {from{letter-spacing:.02em;opacity:0}}
 @keyframes enter {from{opacity:0;translate:0 -12px}}
-@keyframes line {from{stroke-dashoffset:400;opacity:0}to{stroke-dashoffset:0}}
 @keyframes draw {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes axis {from{transform:scaleX(0)}}
 @keyframes retreat {to{translate:0 15svh;opacity:.12;scale:.92}}
 @keyframes overtake {from{transform:translateX(var(--from));opacity:.76}to{transform:translateX(0)}}
 @keyframes iris {
@@ -36,6 +34,7 @@
   from {clip-path:polygon(-30% 0,-8% 0,-30% 100%,-30% 100%);transform:scale(1.14)}
   to {clip-path:polygon(0 0,125% 0,100% 100%,0 100%)}
 }
+@keyframes approach {from{transform:scale(1.12);transform-origin:75% 48%}to{transform:scale(1);transform-origin:75% 48%}}
 @keyframes settle {from{transform:scaleX(.76);opacity:.74}}
 @media(prefers-reduced-motion:no-preference){
   html,.strip{scroll-behavior:smooth}
@@ -43,8 +42,7 @@
   picture img{animation:push 3.6s var(--ease) both}
   picture::before{animation:ignition 1.75s both}
   picture::after{animation:sweep 1.85s .15s var(--ease) both}
-  .traces path{stroke-dasharray:400;animation:line 1.6s .16s var(--ease) both}
-  .mark,header summary,.intro .kicker,.notes,.edges{animation:enter .85s .25s var(--ease) both}
+  .mark,header summary{animation:enter .85s .25s var(--ease) both}
   header>nav a{animation:enter .82s .68s var(--ease) both}
   header>nav a:is(:nth-child(3),:nth-child(4)){animation-delay:.44s}
   header>nav a:is(:nth-child(2),:nth-child(5)){animation-delay:.56s}
@@ -73,13 +71,11 @@
     .wide{animation:iris linear both;animation-timeline:--car !important;animation-range:entry 0% cover 47%}
     .wide img{animation:drift linear both;animation-timeline:--car !important}
     .wide::after{animation:sweep linear both;animation-timeline:--car !important;animation-range:cover 16% cover 65%}
-    .design h2{--from:-12vw;animation:overtake linear both;animation-timeline:view() !important;animation-range:entry 0% entry 100%}
-    .design .wrap::after{animation:axis linear both;animation-timeline:--car !important;animation-range:cover 35% cover 60%}
     .signature{view-timeline:--closing}
+    .tail{animation:approach linear both;animation-timeline:--closing !important;animation-range:entry}
     .metal{animation:stamp linear both;animation-timeline:--closing !important;animation-range:entry 5% entry 52%}
     .metal::after{animation:sweep linear both;animation-timeline:--closing !important;animation-range:entry 29% entry 93%}
     .signature h2{animation:settle linear both;animation-timeline:--closing !important;animation-range:entry 33% entry 88%}
-    .signature .tag{animation:open-spacing linear both;animation-timeline:--closing !important;animation-range:entry 52% entry 96%}
     footer{animation:enter linear both;animation-timeline:view() !important;animation-range:entry 0% entry 75%}
   }
 }

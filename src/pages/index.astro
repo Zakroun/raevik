@@ -10,9 +10,9 @@ import sans from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-w
 
 const links = ['R01','Vision','Design','Aero','Gallery','Brand'];
 const features = [
-  ['Rear wing', 'A slender blade spans the tail. Two upright supports leave a channel of open air above the lights.', 52, 27, 83, 14],
-  ['Carbon weave', 'Look beneath the light strip. The diagonal grain of exposed carbon follows the curve of the rear fascia.', 37, 47, 13, 61],
-  ['Diffuser', 'Deep vertical fins divide the space beneath the tail, tracing the path of air as it leaves the underbody.', 48, 82, 80, 71],
+  ['Rear wing', 'Two uprights hold the wing clear of the light strip.', 52, 27, 83, 14],
+  ['Carbon weave', 'The diagonal weave follows the curve beneath the taillight.', 37, 47, 13, 61],
+  ['Diffuser', 'Vertical fins divide the underside of the tail into deep channels.', 48, 82, 80, 71],
 ] as const;
 const frames = [
   [front, 'Front three-quarter', 'Graphite R01 in a concrete studio, seen from the front left'],
@@ -63,30 +63,21 @@ const description = 'Explore the RAEVIK R01, a fictional electric hypercar conce
           <source media="(max-aspect-ratio: 4/5)" srcset={portrait.src} />
           <img src={rear.src} width="1344" height="756" fetchpriority="high" alt={frames[2][2]} />
         </picture>
-        <svg class="traces" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-          {[0,1,2,3].map(i => <path d={`M-10 ${23+i*15} Q100 ${i*7} 246 4 M1010 ${23+i*15} Q900 ${i*7} 754 4`} />)}
-        </svg>
       </div>
-      <div class="notes micro"><span>Concept<b></b>Electric</span><span>Rear study<b></b>01 / 01</span></div>
       <div class="intro">
-        <p class="kicker">Raevik — Concept</p>
         <h1 aria-label="R01"><span>R</span><span>0</span><span>1</span></h1>
         <p class="tag">Beyond Motion</p>
-        <a class="cta" href="#vision">Explore R01 <span>↓</span></a>
+        <a class="cta" href="#vision">Explore R01</a>
       </div>
-      <div class="edges micro"><span>© Raevik 2026</span><a href="#vision">Scroll <i></i></a></div>
     </section>
     <section class="vision wrap" id="vision">
-      <p class="kicker">01 / Vision</p>
-      <h2><strong>Speed begins</strong> <strong>at a standstill<span>.</span></strong></h2>
-      <p class="copy">Before the wheels turn, the eye is already moving. From the tip of the nose to a single blade across the tail, every line on the R01 leads you forward.</p>
+      <h2><strong>Low nose.</strong> <strong>Wide shoulders.</strong></h2>
     </section>
-    <section id="design" class="design">
+    <section id="design" class="design" aria-label="Front three-quarter view">
       <div class="wide"><img src={front.src} width="1344" height="756" alt={frames[0][2]} /></div>
-      <div class="wrap"><p class="kicker">02 / Design</p><h2>Forward stance</h2></div>
     </section>
     <section class="aero wrap" id="aero">
-      <div><p class="kicker">03 / Aerodynamics</p><h2>Shaped <br/>by air<span>.</span></h2></div>
+      <h2>Rear aero</h2>
       <div class="study">
         <img src={detail.src} width="1152" height="864" alt={frames[1][2]} loading="lazy" />
         {features.map(([,,x,y,lx,ly],i) => <div class="annotation">
@@ -108,29 +99,29 @@ const description = 'Explore the RAEVIK R01, a fictional electric hypercar conce
       </fieldset>
     </section>
     <section id="gallery" class="gallery">
-      <div class="wrap bar"><h2 class="kicker">04 / Studio gallery</h2>
+      <div class="wrap bar"><h2>Studio gallery</h2>
         <div class="index" hidden>
           {frames.map(([,name],i) => <button aria-label={`Show ${name}`} aria-current={i===0?'true':'false'}></button>)}
         </div>
         <div class="controls" hidden><button aria-label="Previous photograph">←</button><button aria-label="Next photograph">→</button></div>
       </div>
       <div class="strip" tabindex="0" role="region" aria-label="R01 photographs">
-        {frames.map(([image,label,alt],i) => <figure>
+        {frames.map(([image,label,alt]) => <figure>
           <div class="frame"><img src={image.src} width={image.width} height={image.height} loading="lazy" alt={alt} /></div>
-          <figcaption class="micro">0{i+1} / 03　—　{label}</figcaption>
+          <figcaption>{label}</figcaption>
         </figure>)}
       </div>
     </section>
     <section id="brand" class="signature wrap">
+      <img class="tail" src={detail.src} width="1152" height="864" loading="lazy" alt="The orange taillight wraps around the rear corner of the R01" />
       <div class="metal"><img src="/metallic.webp" width="700" height="327" loading="lazy" alt="" /></div>
       <h2><img src="/wordmark.webp" width="1176" height="203" loading="lazy" alt="RAEVIK" /></h2>
-      <p class="tag">Beyond Motion</p>
     </section>
   </main>
   <footer class="wrap">
     <p>© RAEVIK 2026 · Fictional hypercar concept</p>
-    <a href="https://zakaryaerouane-portfolio.vercel.app/">Visit the designer’s portfolio <span aria-hidden="true">↗</span></a>
-    <a href="#r01">Back to top ↑</a>
+    <a href="https://zakaryaerouane-portfolio.vercel.app/">Visit the designer’s portfolio</a>
+    <a href="#r01">Back to top</a>
   </footer>
   <script>
     const menu = document.querySelector('details')!;
